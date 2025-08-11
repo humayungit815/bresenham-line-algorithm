@@ -1,0 +1,43 @@
+import java.awt.Graphics;
+import javax.swing.JFrame;
+public class Bresenham extends JFrame
+{
+    double x1=200,y1=100,x2=300,y2=500;
+    double dx,dy,steps,x,y,j;
+    Bresenham() {
+    setTitle("Bresenham Line Drawing Algorithm");
+    setSize(1000,1000);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setVisible(true);
+    }
+    public void paint(Graphics g)
+    {
+    int ch=6;
+    dx=Math.abs(x2-x1);
+    dy=Math.abs(y2-y1);
+    x=x1;
+    y=y1;
+    double p=(2*dy)-(dx);
+    int i=1;
+        one: for(j=10;ch==6;j++)
+        {
+            g.fillOval((int)x,(int)y,5,5);
+            while(p>=0)
+            {
+                y=y+1;
+                p=p-(2*dx);
+            }
+            x=x+1;
+            p=p+(2*dy);
+            i++;
+            if(i<=dx)
+            ch=6;
+            else
+            break one;
+        }
+    }
+    public static void main(String args[])
+  {
+    new Bresenham();
+  }
+}
