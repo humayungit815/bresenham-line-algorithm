@@ -1,0 +1,49 @@
+import java.awt.Graphics;
+import javax.swing.JFrame;
+
+public class MidPointCircle extends JFrame
+{
+        int xc=200;
+        int yc=200;
+        int rad=100;
+        int X=0;
+        int Y=rad;
+        int p = 5/4-rad;
+    MidPointCircle() {
+    setTitle("Mid-Point Circle Algorithm");
+    setSize(1000,1000);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+    setVisible(true);
+    }
+    public void  paint(Graphics g)
+     { 
+      while(X<Y)
+       {
+         if(p<0)
+          {
+            X++;
+            p=p+2*X+2+1;
+          }
+        else
+          {
+            X++;
+            Y--;
+            p = p+2*X+2+1-2*Y+2;
+          }
+           g.fillOval(xc+X,yc+Y,2,2);
+           g.fillOval(xc+Y,yc-X,2,2);
+           g.fillOval(xc-Y,yc+X,2,2);
+           g.fillOval(xc-X,yc+Y,2,2);
+           g.fillOval(xc+X,yc-Y,2,2);
+           g.fillOval(xc+Y,yc+X,2,2);
+           g.fillOval(xc-Y,yc-X,2,2);
+           g.fillOval(xc-X,yc-Y,2,2);
+           
+       }
+    }
+    public static void main(String args[])
+  {
+    new MidPointCircle();
+  }
+}
