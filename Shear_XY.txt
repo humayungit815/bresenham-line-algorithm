@@ -1,0 +1,20 @@
+import java.awt.*;
+import javax.swing.JFrame;
+class Shear_XY extends JFrame{
+   int x1=100; int y1=100; int x2=50; int y2=50; int shx=2; int shy=3;
+   int a,b,c,d;
+   public Shear_XY(){
+          setTitle(" Shearing of a line about xy plane");
+          setSize(400,450);
+          setVisible(true);
+          a=x1+shx*y1; b=y1+shy*x1;
+          c=x2+shx*y2; d=y2+shy*x2;
+                         }
+    public void paint(Graphics g){
+           g.drawLine(x1,y1,x2,y2);
+           g.drawLine(a,b,c,d);
+   }
+      public static void main(String[]args){
+         new Shear_XY();
+      }
+}
